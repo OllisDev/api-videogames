@@ -10,5 +10,6 @@ Hito 1 - Modelo de datos:
 - Migraciones.
 - Relaciones.
 - Seeders.
+- Configuración tabla `users`.
 
 # Futuro
