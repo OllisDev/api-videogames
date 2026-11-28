@@ -9,8 +9,7 @@ class GameController extends Controller
 {
     public function listAllGamesAPI()
     {
-        $games = Game::select('id', 'title', 'slug', 'description', 'release_date', 'cover_url')
-            ->get();
+        $games = Game::get();
 
         return GameResource::collection($games);
     }
