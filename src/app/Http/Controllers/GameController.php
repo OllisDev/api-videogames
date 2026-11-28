@@ -9,7 +9,7 @@ class GameController extends Controller
 {
     public function listAllGamesAPI()
     {
-        $games = Game::get();
+        $games = Game::all();
 
         return GameResource::collection($games);
     }
