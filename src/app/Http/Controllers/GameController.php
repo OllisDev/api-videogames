@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreGameRequest;
 use App\Http\Resources\GameResource;
 use App\Models\Game;
+use Illuminate\Support\Str;
 
 class GameController extends Controller
 {
@@ -16,6 +18,23 @@ class GameController extends Controller
 
     public function listGameByIdAPI(Game $game)
     {
+        return new GameResource($game->load('genres', 'platforms'));
+    }
+
+    public function addGameAPI(StoreGameRequest $request)
+    {
+        $data = $request->validated();
+
+        $slug = Str::slug($data['title']);
+
+        $data['slug'] = $slug;
+
+        $game = Game::create($data);
+
+        $game->genres()->attach($data['genre_ids']);
+
+        $game->platforms()->attach($data['platform_ids']);
+
         return new GameResource($game->load('genres', 'platforms'));
     }
 }
