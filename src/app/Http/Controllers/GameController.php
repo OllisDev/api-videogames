@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\GameResource;
 use App\Models\Game;
-use Illuminate\Http\Request;
 
 class GameController extends Controller
 {
@@ -12,21 +12,11 @@ class GameController extends Controller
         $games = Game::select('id', 'title', 'slug', 'description', 'release_date', 'cover_url')
             ->get();
 
-        $response = response()->json([
-            'success' => true,
-            'data' => $games,
-            'message' => 'Juegos encontrados.'
-        ], 200);
-        return $response;
+        return GameResource::collection($games);
     }
 
     public function listGameByIdAPI(Game $game)
     {
-        $response = response()->json([
-            'success' => true,
-            'data' => $game,
-            'message' => 'Se ha encontrado el juego.'
-        ]);
-        return $response;
+        return new GameResource($game);
     }
 }
