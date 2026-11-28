@@ -9,13 +9,13 @@ class GameController extends Controller
 {
     public function listAllGamesAPI()
     {
-        $games = Game::all();
+        $games = Game::with('genres', 'platforms')->get();
 
         return GameResource::collection($games);
     }
 
     public function listGameByIdAPI(Game $game)
     {
-        return new GameResource($game);
+        return new GameResource($game->load('genres', 'platforms'));
     }
 }

@@ -20,7 +20,9 @@ class GameResource extends JsonResource
             'slug' => $this->slug,
             'description' => $this->description,
             'release_date' => $this->release_date->format('Y-m-d'),
-            'cover_url' => $this->cover_url
+            'cover_url' => $this->cover_url,
+            'genres' => GenreResource::collection($this->whenLoaded('genres')),
+            'platforms' => PlatformResource::collection($this->whenLoaded('platforms'))
         ];
     }
 }
