@@ -12,7 +12,7 @@ class GameController extends Controller
 {
     public function listAllGamesAPI()
     {
-        $games = Game::with('genres', 'platforms')->get();
+        $games = Game::with('genres', 'platforms')->orderBy('title')->paginate(10);
 
         return GameResource::collection($games);
     }
