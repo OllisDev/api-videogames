@@ -13,4 +13,5 @@ Route::get('/games', [GameController::class, 'listAllGamesAPI'])->name('gamesAPI
 Route::get('/games/{game}', [GameController::class, 'listGameByIdAPI'])->name('gamesAPI.listGameById');
 Route::post('/games', [GameController::class, 'addGameAPI'])->name('gamesAPI.addGame');
 Route::put('/games/{game}', [GameController::class, 'updateGameAPI'])->name('gamesAPI.updateGame');
+Route::delete('/games/{game}', [GameController::class, 'deleteGameAPI'])->name('gamesAPI.deleteGame');
 

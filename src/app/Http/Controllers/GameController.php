@@ -55,4 +55,11 @@ class GameController extends Controller
 
         return new GameResource($game->load('genres', 'platforms'));
     }
+
+    public function deleteGameAPI(Game $game)
+    {
+        $game->delete();
+
+        return response()->noContent();
+    }
 }
