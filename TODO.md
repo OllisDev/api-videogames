@@ -1,15 +1,10 @@
 # Estado actual
 
-Finalizado correctamente el modelado de datos (modelos, migraciones, relaciones y seeders).
+Finalizado correctamente el CRUD de juegos (rutas y endpoints de la API, controladores, Form requests y API resources).
 
 # Siguiente paso
 
-Hito 2 - CRUD de juegos:
-
-- Rutas y endpoints de la API.
-- Controladores.
-- Form requests.
-- API resources.
+Hito 3 - Géneros y plataformas, filtros y paginación.
 
 # Futuro
 
