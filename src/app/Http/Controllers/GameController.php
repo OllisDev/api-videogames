@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreGameRequest;
+use App\Http\Requests\UpdateGameRequest;
 use App\Http\Resources\GameResource;
 use App\Models\Game;
 use Illuminate\Support\Str;
@@ -34,6 +35,23 @@ class GameController extends Controller
         $game->genres()->attach($data['genre_ids']);
 
         $game->platforms()->attach($data['platform_ids']);
+
+        return new GameResource($game->load('genres', 'platforms'));
+    }
+
+    public function updateGameAPI(Game $game, UpdateGameRequest $request)
+    {
+        $data = $request->validated();
+
+        $slug = Str::slug($data['title']);
+
+        $data['slug'] = $slug;
+
+        $game->update($data);
+
+        $game->genres()->sync($data['genre_ids']);
+
+        $game->platforms()->sync($data['platform_ids']);
 
         return new GameResource($game->load('genres', 'platforms'));
     }

@@ -12,4 +12,5 @@ Route::get('/user', function (Request $request) {
 Route::get('/games', [GameController::class, 'listAllGamesAPI'])->name('gamesAPI.listAllGames');
 Route::get('/games/{game}', [GameController::class, 'listGameByIdAPI'])->name('gamesAPI.listGameById');
 Route::post('/games', [GameController::class, 'addGameAPI'])->name('gamesAPI.addGame');
+Route::put('/games/{game}', [GameController::class, 'updateGameAPI'])->name('gamesAPI.updateGame');
 
