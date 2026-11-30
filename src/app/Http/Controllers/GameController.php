@@ -20,6 +20,9 @@ class GameController extends Controller
             ->when($request->query('platform'), function ($query, $platform) {
                 $query->whereRelation('platforms', 'id', $platform);
             })
+            ->when($request->query('search'), function ($query, $search) {
+                $query->where('title', 'like', '%' . $search . '%');
+            })
             ->orderBy('title')
             ->paginate(10)
             ->withQueryString();

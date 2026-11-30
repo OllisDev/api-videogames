@@ -24,7 +24,8 @@ class ListGamesRequest extends FormRequest
     {
         return [
             'genre' => ['nullable', 'integer', 'exists:genres,id'],
-            'platform' => ['nullable', 'integer', 'exists:platforms,id']
+            'platform' => ['nullable', 'integer', 'exists:platforms,id'],
+            'search' => ['nullable', 'string', 'max:255']
         ];
     }
 }
