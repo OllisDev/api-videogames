@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\ListGamesRequest;
 use App\Http\Requests\StoreGameRequest;
 use App\Http\Requests\UpdateGameRequest;
 use App\Http\Resources\GameResource;
@@ -10,9 +11,14 @@ use Illuminate\Support\Str;
 
 class GameController extends Controller
 {
-    public function listAllGamesAPI()
+    public function listAllGamesAPI(ListGamesRequest $request)
     {
-        $games = Game::with('genres', 'platforms')->orderBy('title')->paginate(10);
+        $games = Game::with('genres', 'platforms')->when($request->query('genre'), function ($query, $genre) {
+            $query->whereRelation('genres', 'id', $genre);
+        })
+            ->orderBy('title')
+            ->paginate(10)
+            ->withQueryString();
 
         return GameResource::collection($games);
     }
