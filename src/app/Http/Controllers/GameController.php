@@ -13,9 +13,13 @@ class GameController extends Controller
 {
     public function listAllGamesAPI(ListGamesRequest $request)
     {
-        $games = Game::with('genres', 'platforms')->when($request->query('genre'), function ($query, $genre) {
-            $query->whereRelation('genres', 'id', $genre);
-        })
+        $games = Game::with('genres', 'platforms')
+            ->when($request->query('genre'), function ($query, $genre) {
+                $query->whereRelation('genres', 'id', $genre);
+            })
+            ->when($request->query('platform'), function ($query, $platform) {
+                $query->whereRelation('platforms', 'id', $platform);
+            })
             ->orderBy('title')
             ->paginate(10)
             ->withQueryString();

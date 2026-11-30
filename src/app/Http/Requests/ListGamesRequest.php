@@ -23,7 +23,8 @@ class ListGamesRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'genre' => ['nullable', 'integer', 'exists:genres,id']
+            'genre' => ['nullable', 'integer', 'exists:genres,id'],
+            'platform' => ['nullable', 'integer', 'exists:platforms,id']
         ];
     }
 }
