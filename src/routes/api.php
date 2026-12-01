@@ -11,7 +11,8 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
-Route::post('/auth/register', [AuthController::class, 'registerAPI'])->name('usersAPI.register');
+Route::post('/auth/register', [AuthController::class, 'registerAPI'])->name('authAPI.register');
+Route::post('/auth/login', [AuthController::class, 'loginAPI'])->name('authAPI.login');
 
 Route::get('/games', [GameController::class, 'listAllGamesAPI'])->name('gamesAPI.listAllGames');
 Route::get('/games/{game}', [GameController::class, 'listGameByIdAPI'])->name('gamesAPI.listGameById');
