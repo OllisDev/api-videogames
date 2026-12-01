@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\GameController;
 use App\Http\Controllers\GenreController;
 use App\Http\Controllers\PlatformController;
@@ -10,6 +11,8 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
+Route::post('/auth/register', [AuthController::class, 'registerAPI'])->name('usersAPI.register');
+
 Route::get('/games', [GameController::class, 'listAllGamesAPI'])->name('gamesAPI.listAllGames');
 Route::get('/games/{game}', [GameController::class, 'listGameByIdAPI'])->name('gamesAPI.listGameById');
 Route::post('/games', [GameController::class, 'addGameAPI'])->name('gamesAPI.addGame');
@@ -19,4 +22,6 @@ Route::delete('/games/{game}', [GameController::class, 'deleteGameAPI'])->name('
 Route::get('/genres', [GenreController::class, 'listAllGenresAPI'])->name('genresAPI.listAllGenres');
 
 Route::get('/platforms', [PlatformController::class, 'listAllPlatformsAPI'])->name('platformsAPI.listAllPlatforms');
+
+
 
