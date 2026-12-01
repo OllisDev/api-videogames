@@ -43,7 +43,7 @@ class GameController extends Controller
 
         $data['slug'] = $slug;
 
-        $game = Game::create($data);
+        $game = $request->user()->games()->create($data);
 
         $game->genres()->attach($data['genre_ids']);
 

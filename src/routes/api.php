@@ -16,9 +16,12 @@ Route::post('/auth/login', [AuthController::class, 'loginAPI'])->name('authAPI.l
 
 Route::get('/games', [GameController::class, 'listAllGamesAPI'])->name('gamesAPI.listAllGames');
 Route::get('/games/{game}', [GameController::class, 'listGameByIdAPI'])->name('gamesAPI.listGameById');
-Route::post('/games', [GameController::class, 'addGameAPI'])->name('gamesAPI.addGame');
-Route::put('/games/{game}', [GameController::class, 'updateGameAPI'])->name('gamesAPI.updateGame');
-Route::delete('/games/{game}', [GameController::class, 'deleteGameAPI'])->name('gamesAPI.deleteGame');
+
+Route::middleware('auth:sanctum')->group(function () {
+    Route::post('/games', [GameController::class, 'addGameAPI'])->name('gamesAPI.addGame');
+    Route::put('/games/{game}', [GameController::class, 'updateGameAPI'])->name('gamesAPI.updateGame');
+    Route::delete('/games/{game}', [GameController::class, 'deleteGameAPI'])->name('gamesAPI.deleteGame');
+});
 
 Route::get('/genres', [GenreController::class, 'listAllGenresAPI'])->name('genresAPI.listAllGenres');
 
