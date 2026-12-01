@@ -7,6 +7,7 @@ use App\Http\Requests\StoreGameRequest;
 use App\Http\Requests\UpdateGameRequest;
 use App\Http\Resources\GameResource;
 use App\Models\Game;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
 
 class GameController extends Controller
@@ -54,6 +55,8 @@ class GameController extends Controller
 
     public function updateGameAPI(Game $game, UpdateGameRequest $request)
     {
+        Gate::authorize('update', $game);
+
         $data = $request->validated();
 
         $slug = Str::slug($data['title']);
@@ -71,6 +74,8 @@ class GameController extends Controller
 
     public function deleteGameAPI(Game $game)
     {
+        Gate::authorize('delete', $game);
+
         $game->delete();
 
         return response()->noContent();
