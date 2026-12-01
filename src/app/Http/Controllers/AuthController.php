@@ -38,4 +38,11 @@ class AuthController extends Controller
 
         return (new UserResource($user))->additional(['token' => $token]);
     }
+
+    public function logoutAPI(Request $request)
+    {
+        $request->user()->currentAccessToken()->delete();
+
+        return response()->noContent();
+    }
 }

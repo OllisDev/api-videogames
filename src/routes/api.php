@@ -21,6 +21,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/games', [GameController::class, 'addGameAPI'])->name('gamesAPI.addGame');
     Route::put('/games/{game}', [GameController::class, 'updateGameAPI'])->name('gamesAPI.updateGame');
     Route::delete('/games/{game}', [GameController::class, 'deleteGameAPI'])->name('gamesAPI.deleteGame');
+
+    Route::post('/auth/logout', [AuthController::class, 'logoutAPI'])->name('authAPI.logout');
 });
 
 Route::get('/genres', [GenreController::class, 'listAllGenresAPI'])->name('genresAPI.listAllGenres');
