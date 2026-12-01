@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Game;
 use App\Models\Genre;
 use App\Models\Platform;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 
 class GameSeeder extends Seeder
@@ -16,10 +17,13 @@ class GameSeeder extends Seeder
     {
         $genres = Genre::all();
         $platforms = Platform::all();
+        $users = User::all();
 
-        $games = Game::factory(20)->create();
+        for ($i = 1; $i <= 20; $i++) {
+            $game = Game::factory()->create([
+                'user_id' => $users->random()->id
+            ]);
 
-        foreach ($games as $game) {
             $genresRandom = $genres->random(random_int(1, 3));
             $platformsRandom = $platforms->random(random_int(1, 3));
 

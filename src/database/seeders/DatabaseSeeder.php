@@ -15,12 +15,15 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $users = [
+            ['name' => 'Pablo', 'email' => 'pablo@example.com'],
+            ['name' => 'Lucía', 'email' => 'lucia@example.com'],
+            ['name' => 'Iker', 'email' => 'iker@example.com']
+        ];
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        foreach ($users as $user) {
+            User::factory()->create($user);
+        }
 
         $this->call([GenreSeeder::class, PlatformSeeder::class, GameSeeder::class]);
     }

@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Game;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
 
@@ -24,7 +25,8 @@ class GameFactory extends Factory
             'slug' => fn(array $attributes) => Str::slug($attributes['title']),
             'description' => fake()->optional(0.8)->realText(),
             'release_date' => fake()->date(),
-            'cover_url' => fake()->optional(0.8)->imageUrl()
+            'cover_url' => fake()->optional(0.8)->imageUrl(),
+            'user_id' => User::factory()
         ];
     }
 }
