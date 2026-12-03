@@ -73,7 +73,9 @@ class GameIndexTest extends TestCase
 
         $response = $this->getJson('/api/games?search=a');
 
-        $response->assertOk()->assertJsonCount(1, 'data');
+        $response->assertOk()
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.title', 'The Legend of Zelda: Breath of the Wild');
     }
 
     public function test_list_games_by_genre(): void
@@ -125,6 +127,14 @@ class GameIndexTest extends TestCase
 
         $response->assertUnprocessable()
             ->assertJsonValidationErrors('genre');
+    }
+
+    public function test_invalid_platform_filter_returns_422(): void
+    {
+        $response = $this->getJson('/api/games?platform=999');
+
+        $response->assertUnprocessable()
+            ->assertJsonValidationErrors('platform');
     }
 
 
