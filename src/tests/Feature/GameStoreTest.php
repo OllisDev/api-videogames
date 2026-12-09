@@ -111,12 +111,12 @@ class GameStoreTest extends TestCase
 
         $this->assertDatabaseHas('game_genre', [
             'game_id' => $gameId,
-            'genre_id' => $payload['genre_ids'][0]
+            'genre_id' => $payload['genre_ids'][0],
         ]);
 
         $this->assertDatabaseHas('game_platform', [
             'game_id' => $gameId,
-            'platform_id' => $payload['platform_ids'][0]
+            'platform_id' => $payload['platform_ids'][0],
         ]);
     }
 
@@ -127,7 +127,7 @@ class GameStoreTest extends TestCase
         Sanctum::actingAs($user);
 
         $payload = array_merge($this->validPayload(), [
-            'title' => 'The Legend of Zelda: Breath of the Wild'
+            'title' => 'The Legend of Zelda: Breath of the Wild',
         ]);
 
         $response = $this->postJson('/api/games', $payload);
@@ -145,7 +145,7 @@ class GameStoreTest extends TestCase
         Sanctum::actingAs($user);
 
         $payload = array_merge($this->validPayload(), [
-            'genre_ids' => [999]
+            'genre_ids' => [999],
         ]);
 
         $response = $this->postJson('/api/games', $payload);
@@ -163,7 +163,7 @@ class GameStoreTest extends TestCase
         Sanctum::actingAs($user);
 
         Game::factory()->create([
-            'title' => 'Elden Ring'
+            'title' => 'Elden Ring',
         ]);
 
         $payload = $this->validPayload();
