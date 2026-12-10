@@ -54,7 +54,7 @@ Si las credenciales son incorrectas, devuelve una respuesta del error `401: Unau
 
 El token viene en el campo `token` de la respuesta y se ubica fuera de `data`, ya que `data` contiene solo la representación del usuario mientras que el `token` representa una credencial de una sesión concreta.
 
-La estructura que va a tener la respuesta al hacer `register` y `login` va ser la siguiente:
+La estructura que va a tener la respuesta al hacer `register` y `login` va a ser la siguiente:
 
 ```json
 {
@@ -86,7 +86,7 @@ Authorization: Bearer <clave del token>
 
 En Postman se configura en la pestaña `Authorization -> Bearer Token`:
 
-![alt Sección para configurar el token en Postman](authorization_postman.png)
+![Sección para configurar el token en Postman](authorization_postman.png)
 
 ### 2.3. Rutas y nivel de acceso
 
@@ -121,3 +121,15 @@ El mensaje de la respuesta que aparecerá si ocurre alguno de los casos descrito
 ```
 
 > ℹ️ Si el token es válido pero el juego no es tuyo, la respuesta es `403: Forbidden`, es decir, la API sabe perfectamente quién eres pero no tienes permiso ya que no te pertenece ese juego.
+
+## 3. Convenciones
+
+### 3.1. Cabeceras
+
+Las peticiones a esta API usan las siguientes cabeceras:
+
+|    Cabecera     | Qué indica                                                      | Cuándo                                                                                       | Si falta                                                                                                                                                                                                                                                                                                             |     |
+| :-------------: | :-------------------------------------------------------------- | :------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-- |
+|    `Accept`     | En qué formato se espera recibir la respuesta                   | En todas las peticiones                                                                      | Ante un error, Laravel cree que eres un navegador. Si hay un error de validación, redirige con un `302: Found` en lugar de devolver el error `422: Unprocessable Content` en JSON. Si falta el token, intenta redirigirte a una ruta `login` que no existe, y la API devuelve un error `500: Internal Server Error`. |
+| `Content-Type`  | En qué formato viene el cuerpo del mensaje que se está enviando | En las peticiones con body (`POST` y `PUT`)                                                  | Laravel no interpreta el body como JSON, así que los campos llegan vacíos y la validación falla con un error `422: Unprocessable Content`                                                                                                                                                                            |
+| `Authorization` | El token que identifca al usuario                               | `GET /user`, `POST /games`, `PUT /games/{game}`, `DELETE /games/{game}`, `POST /auth/logout` | Si no se envía el token en la cabecera, es incorrecto o ha sido eliminado por el `logout`, la API devuelve un error `401: Unauthorized`                                                                                                                                                                              |
