@@ -1,10 +1,10 @@
 # Estado actual
 
-Finalizado correctamente la autenticación con Sanctum y protección de rutas (policies).
+Finalizado correctamente los tests de la API.
 
 # Siguiente paso
 
-Hito 5 - Tests de la API.
+Hito 6 - Documentación de los endpoints de la API.
 
 # Futuro
 
