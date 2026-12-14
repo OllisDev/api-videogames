@@ -13,7 +13,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // En producción, el proxy de Render recibe el HTTPS y reenvía la petición por HTTP.
+        // Confiamos en sus cabeceras X-Forwarded-* para que Laravel sepa el esquema (https)
+        // y la IP real del cliente. '*' es seguro porque al contenedor solo llega el proxy.
+        $middleware->trustProxies(at: '*');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
