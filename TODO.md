@@ -1,10 +1,10 @@
 # Estado actual
 
-Finalizado correctamente la documentación de los endpoints de la API.
+Finalizado despliegue de la API.
 
 # Siguiente paso
 
-Hito 7 - Despliegue.
+Hito 8 - REEDME.
 
 # Futuro
 
@@ -15,3 +15,4 @@ Hito 7 - Despliegue.
 - Mensajes de error en español.
 - Mejora del orden de errores 403 y 422.
 - Rate limiting.
+- Sustituir realText() en GameFactory por algo más ligero, como paragraph(), porque provoca fallos de memoria intermitentes en los tests.
