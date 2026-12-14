@@ -21,7 +21,13 @@ api-videogames es una API REST que gestiona un catálogo de videojuegos, donde t
 http://localhost:8080/api
 ```
 
-- Producción: pendiente (se añadirá en el despliegue).
+- Producción:
+
+```
+https://api-videogames-ztmd.onrender.com/api
+```
+
+> ⚠️ En producción, la primera petición a la API puede tardar alrededor de un minuto, porque el plan gratuito se duerme.
 
 Todas las rutas de este documento son relativas a la URL base. Por ejemplo, `/games` equivale a `http://localhost:8080/api/games`.
 
@@ -103,21 +109,21 @@ La respuesta es la siguiente:
 
 Las peticiones a esta API usan las siguientes cabeceras:
 
-| Cabecera                         | Qué indica                                           | Cuándo                                                | Si falta                                                                                                                                                                                                  |
-| :------------------------------- | :--------------------------------------------------- | :---------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Accept: application/json`       | En qué formato se espera recibir la respuesta        | En todas las peticiones                               | Ante un error, Laravel cree que eres un navegador. Un error de validación redirige con un `302: Found` en lugar de devolver un `422` en JSON, y si falta el token la API devuelve un `500` en lugar de un `401` |
-| `Content-Type: application/json` | En qué formato viene el body que se está enviando    | En las peticiones con body (`POST` y `PUT`)           | Laravel no interpreta el body como JSON, así que los campos llegan vacíos y la validación falla con un `422`                                                                                               |
-| `Authorization: Bearer <token>`  | El token que identifica al usuario (ver [2.2](#22-cómo-se-envía-el-token-de-autenticación)) | En las rutas marcadas como "Token" (ver [2.3](#23-rutas-y-nivel-de-acceso)) | `401: Unauthorized` (ver [2.4](#24-qué-pasa-si-el-token-falta-o-no-es-válido))                                                                                                                             |
+| Cabecera                         | Qué indica                                                                                  | Cuándo                                                                      | Si falta                                                                                                                                                                                                        |
+| :------------------------------- | :------------------------------------------------------------------------------------------ | :-------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Accept: application/json`       | En qué formato se espera recibir la respuesta                                               | En todas las peticiones                                                     | Ante un error, Laravel cree que eres un navegador. Un error de validación redirige con un `302: Found` en lugar de devolver un `422` en JSON, y si falta el token la API devuelve un `500` en lugar de un `401` |
+| `Content-Type: application/json` | En qué formato viene el body que se está enviando                                           | En las peticiones con body (`POST` y `PUT`)                                 | Laravel no interpreta el body como JSON, así que los campos llegan vacíos y la validación falla con un `422`                                                                                                    |
+| `Authorization: Bearer <token>`  | El token que identifica al usuario (ver [2.2](#22-cómo-se-envía-el-token-de-autenticación)) | En las rutas marcadas como "Token" (ver [2.3](#23-rutas-y-nivel-de-acceso)) | `401: Unauthorized` (ver [2.4](#24-qué-pasa-si-el-token-falta-o-no-es-válido))                                                                                                                                  |
 
 ### 3.2. Listados paginados
 
 #### 3.2.1. Endpoints paginados
 
-| Endpoint         | ¿Paginado? | Qué devuelve                                       |
-| :--------------- | :--------: | :------------------------------------------------- |
-| `GET /games`     |     Sí     | Los juegos de 10 en 10, ordenados por título       |
-| `GET /genres`    |     No     | Todos los géneros                                  |
-| `GET /platforms` |     No     | Todas las plataformas                              |
+| Endpoint         | ¿Paginado? | Qué devuelve                                 |
+| :--------------- | :--------: | :------------------------------------------- |
+| `GET /games`     |     Sí     | Los juegos de 10 en 10, ordenados por título |
+| `GET /genres`    |     No     | Todos los géneros                            |
+| `GET /platforms` |     No     | Todas las plataformas                        |
 
 #### 3.2.2. ¿Cuántos elementos hay por página y cómo se pide otra página?
 
@@ -152,7 +158,9 @@ Un listado paginado tiene tres claves en el nivel superior: `data`, `links` y `m
       "release_date": "2022-02-25",
       "cover_url": "https://example.com/elden-ring.jpg",
       "genres": [{ "id": 1, "name": "RPG" }],
-      "platforms": [{ "id": 5, "name": "PlayStation 5", "manufacturer": "Sony" }]
+      "platforms": [
+        { "id": 5, "name": "PlayStation 5", "manufacturer": "Sony" }
+      ]
     }
   ],
   "links": {
@@ -166,9 +174,24 @@ Un listado paginado tiene tres claves en el nivel superior: `data`, `links` y `m
     "from": 1,
     "last_page": 3,
     "links": [
-      { "url": null, "label": "&laquo; Previous", "page": null, "active": false },
-      { "url": "http://localhost:8080/api/games?page=1", "label": "1", "page": 1, "active": true },
-      { "url": "http://localhost:8080/api/games?page=2", "label": "Next &raquo;", "page": 2, "active": false }
+      {
+        "url": null,
+        "label": "&laquo; Previous",
+        "page": null,
+        "active": false
+      },
+      {
+        "url": "http://localhost:8080/api/games?page=1",
+        "label": "1",
+        "page": 1,
+        "active": true
+      },
+      {
+        "url": "http://localhost:8080/api/games?page=2",
+        "label": "Next &raquo;",
+        "page": 2,
+        "active": false
+      }
     ],
     "path": "http://localhost:8080/api/games",
     "per_page": 10,
@@ -184,27 +207,27 @@ Un listado paginado tiene tres claves en el nivel superior: `data`, `links` y `m
 
 `links`: URLs para moverse entre páginas.
 
-| Campo   | Significado                                                 |
-| :------ | :---------------------------------------------------------- |
-| `first` | URL de la primera página                                    |
-| `last`  | URL de la última página                                     |
-| `prev`  | URL de la página anterior. Es `null` en la primera página   |
-| `next`  | URL de la página siguiente. Es `null` en la última página   |
+| Campo   | Significado                                               |
+| :------ | :-------------------------------------------------------- |
+| `first` | URL de la primera página                                  |
+| `last`  | URL de la última página                                   |
+| `prev`  | URL de la página anterior. Es `null` en la primera página |
+| `next`  | URL de la página siguiente. Es `null` en la última página |
 
 Todas las URLs conservan los filtros de la petición (`search`, `genre` y `platform`), así que se pueden seguir sin perder la búsqueda.
 
 `meta`: información sobre la paginación.
 
-| Campo          | Significado                                                                                                 |
-| :------------- | :---------------------------------------------------------------------------------------------------------- |
-| `current_page` | Número de la página actual                                                                                  |
-| `per_page`     | Número máximo de elementos por página (en esta API, 10)                                                     |
-| `total`        | Número total de elementos, contando todas las páginas y aplicando los filtros                               |
-| `last_page`    | Número de la última página (`total / per_page` redondeado hacia arriba)                                     |
-| `from`         | Posición del primer elemento de la página dentro del total (en la página 2, es 11). `null` si está vacía   |
-| `to`           | Posición del último elemento de la página (en la página 2 completa, es 20). `null` si está vacía           |
-| `path`         | URL base del listado, sin parámetros                                                                        |
-| `links`        | Datos para pintar una paginación visual (`« Anterior 1 2 3 Siguiente »`)                                    |
+| Campo          | Significado                                                                                              |
+| :------------- | :------------------------------------------------------------------------------------------------------- |
+| `current_page` | Número de la página actual                                                                               |
+| `per_page`     | Número máximo de elementos por página (en esta API, 10)                                                  |
+| `total`        | Número total de elementos, contando todas las páginas y aplicando los filtros                            |
+| `last_page`    | Número de la última página (`total / per_page` redondeado hacia arriba)                                  |
+| `from`         | Posición del primer elemento de la página dentro del total (en la página 2, es 11). `null` si está vacía |
+| `to`           | Posición del último elemento de la página (en la página 2 completa, es 20). `null` si está vacía         |
+| `path`         | URL base del listado, sin parámetros                                                                     |
+| `links`        | Datos para pintar una paginación visual (`« Anterior 1 2 3 Siguiente »`)                                 |
 
 Cada elemento de `meta.links` tiene cuatro claves:
 
@@ -238,15 +261,15 @@ Los errores de un elemento concreto de un array usan la posición en la clave: `
 
 ### 3.4. Códigos HTTP
 
-| Código                     | Significado                  | Cuándo lo devuelve la API                                                       |
-| :------------------------- | :--------------------------- | :------------------------------------------------------------------------------ |
-| `200: OK`                  | Petición correcta            | Consultas, login y edición de un juego                                          |
-| `201: Created`             | Recurso creado               | Registro de usuario y creación de un juego                                      |
-| `204: No Content`          | Correcto, sin cuerpo         | Borrado de un juego y logout                                                    |
-| `401: Unauthorized`        | No autenticado               | Falta el token, no es válido o las credenciales del login son incorrectas       |
-| `403: Forbidden`           | Autenticado, pero sin permiso | Editar o borrar un juego de otro usuario                                       |
-| `404: Not Found`           | El recurso no existe         | Un `{game}` que no existe en la base de datos                                   |
-| `422: Unprocessable Content` | Datos no válidos           | Errores de validación en el body o en los filtros (ver [3.3](#33-errores-de-validación-422)) |
+| Código                       | Significado                   | Cuándo lo devuelve la API                                                                    |
+| :--------------------------- | :---------------------------- | :------------------------------------------------------------------------------------------- |
+| `200: OK`                    | Petición correcta             | Consultas, login y edición de un juego                                                       |
+| `201: Created`               | Recurso creado                | Registro de usuario y creación de un juego                                                   |
+| `204: No Content`            | Correcto, sin cuerpo          | Borrado de un juego y logout                                                                 |
+| `401: Unauthorized`          | No autenticado                | Falta el token, no es válido o las credenciales del login son incorrectas                    |
+| `403: Forbidden`             | Autenticado, pero sin permiso | Editar o borrar un juego de otro usuario                                                     |
+| `404: Not Found`             | El recurso no existe          | Un `{game}` que no existe en la base de datos                                                |
+| `422: Unprocessable Content` | Datos no válidos              | Errores de validación en el body o en los filtros (ver [3.3](#33-errores-de-validación-422)) |
 
 > ℹ️ En `PUT` y `DELETE` las comprobaciones se hacen en este orden: token (`401`) → el juego existe (`404`) → datos válidos (`422`, solo en `PUT`) → el juego es tuyo (`403`). Por eso un `PUT /games/999` con token válido devuelve `404` y no `403`.
 
@@ -262,12 +285,12 @@ Todas las peticiones deben incluir `Accept: application/json` (ver [3.1](#31-cab
 
 **Body**
 
-| Campo                   | Tipo   | Obligatorio | Reglas                                                    |
-| :---------------------- | :----- | :---------: | :-------------------------------------------------------- |
-| `name`                  | string |     Sí      | Máximo 255 caracteres                                     |
-| `email`                 | string |     Sí      | Email válido, único, máximo 255 caracteres                |
-| `password`              | string |     Sí      | Mínimo 8 caracteres, con letras, números y símbolos       |
-| `password_confirmation` | string |     Sí      | Igual que `password`                                      |
+| Campo                   | Tipo   | Obligatorio | Reglas                                              |
+| :---------------------- | :----- | :---------: | :-------------------------------------------------- |
+| `name`                  | string |     Sí      | Máximo 255 caracteres                               |
+| `email`                 | string |     Sí      | Email válido, único, máximo 255 caracteres          |
+| `password`              | string |     Sí      | Mínimo 8 caracteres, con letras, números y símbolos |
+| `password_confirmation` | string |     Sí      | Igual que `password`                                |
 
 **Ejemplo de petición**
 
@@ -304,10 +327,10 @@ curl -X POST http://localhost:8080/api/auth/register \
 
 **Body**
 
-| Campo      | Tipo   | Obligatorio | Reglas      |
-| :--------- | :----- | :---------: | :---------- |
+| Campo      | Tipo   | Obligatorio | Reglas       |
+| :--------- | :----- | :---------: | :----------- |
 | `email`    | string |     Sí      | Email válido |
-| `password` | string |     Sí      |             |
+| `password` | string |     Sí      |              |
 
 **Ejemplo de petición**
 
@@ -399,15 +422,15 @@ curl http://localhost:8080/api/user \
 
 Todas las respuestas de juegos tienen esta forma:
 
-| Campo          | Tipo           | Descripción                                        |
-| :------------- | :------------- | :------------------------------------------------- |
-| `id`           | integer        | Id del juego                                       |
-| `title`        | string         | Título                                             |
-| `slug`         | string         | Título en formato URL, generado automáticamente    |
-| `description`  | string \| null | Descripción                                        |
-| `release_date` | string         | Fecha de lanzamiento (`AAAA-MM-DD`)                |
-| `cover_url`    | string \| null | URL de la portada                                  |
-| `genres`       | array          | Géneros del juego (`id`, `name`)                   |
+| Campo          | Tipo           | Descripción                                          |
+| :------------- | :------------- | :--------------------------------------------------- |
+| `id`           | integer        | Id del juego                                         |
+| `title`        | string         | Título                                               |
+| `slug`         | string         | Título en formato URL, generado automáticamente      |
+| `description`  | string \| null | Descripción                                          |
+| `release_date` | string         | Fecha de lanzamiento (`AAAA-MM-DD`)                  |
+| `cover_url`    | string \| null | URL de la portada                                    |
+| `genres`       | array          | Géneros del juego (`id`, `name`)                     |
 | `platforms`    | array          | Plataformas del juego (`id`, `name`, `manufacturer`) |
 
 El usuario propietario del juego no se muestra en la respuesta.
@@ -420,12 +443,12 @@ Devuelve los juegos ordenados por título y paginados de 10 en 10 (ver [3.2](#32
 
 **Parámetros de consulta (query)**
 
-| Nombre     | Tipo    | Obligatorio | Descripción                                          |
-| :--------- | :------ | :---------: | :--------------------------------------------------- |
-| `search`   | string  |     No      | Juegos cuyo título contiene el texto (máximo 255)    |
-| `genre`    | integer |     No      | Id de un género existente                            |
-| `platform` | integer |     No      | Id de una plataforma existente                       |
-| `page`     | integer |     No      | Número de página (por defecto, 1)                    |
+| Nombre     | Tipo    | Obligatorio | Descripción                                       |
+| :--------- | :------ | :---------: | :------------------------------------------------ |
+| `search`   | string  |     No      | Juegos cuyo título contiene el texto (máximo 255) |
+| `genre`    | integer |     No      | Id de un género existente                         |
+| `platform` | integer |     No      | Id de una plataforma existente                    |
+| `page`     | integer |     No      | Número de página (por defecto, 1)                 |
 
 Los filtros se pueden combinar.
 
@@ -484,14 +507,14 @@ El juego queda asociado al usuario autenticado, que será el único que pueda ed
 
 **Body**
 
-| Campo          | Tipo             | Obligatorio | Reglas                                       |
-| :------------- | :--------------- | :---------: | :------------------------------------------- |
-| `title`        | string           |     Sí      | Único, máximo 255 caracteres                 |
-| `description`  | string           |     No      | Máximo 2000 caracteres                       |
-| `release_date` | string           |     Sí      | Formato `AAAA-MM-DD`                         |
-| `cover_url`    | string           |     No      | URL válida, máximo 255 caracteres            |
-| `genre_ids`    | array de integer |     Sí      | Al menos uno; ids de géneros existentes      |
-| `platform_ids` | array de integer |     Sí      | Al menos uno; ids de plataformas existentes  |
+| Campo          | Tipo             | Obligatorio | Reglas                                      |
+| :------------- | :--------------- | :---------: | :------------------------------------------ |
+| `title`        | string           |     Sí      | Único, máximo 255 caracteres                |
+| `description`  | string           |     No      | Máximo 2000 caracteres                      |
+| `release_date` | string           |     Sí      | Formato `AAAA-MM-DD`                        |
+| `cover_url`    | string           |     No      | URL válida, máximo 255 caracteres           |
+| `genre_ids`    | array de integer |     Sí      | Al menos uno; ids de géneros existentes     |
+| `platform_ids` | array de integer |     Sí      | Al menos uno; ids de plataformas existentes |
 
 **Ejemplo de petición**
 
