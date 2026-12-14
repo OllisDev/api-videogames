@@ -30,3 +30,9 @@ RUN composer dump-autoload --optimize --no-dev \
 
 
 RUN chown -R www-data:www-data storage bootstrap/cache
+
+COPY docker/prod/start.sh /usr/local/bin/start.sh
+
+RUN chmod +x /usr/local/bin/start.sh
+
+CMD ["/usr/local/bin/start.sh"]
