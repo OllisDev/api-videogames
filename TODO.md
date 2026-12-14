@@ -1,10 +1,10 @@
 # Estado actual
 
-Finalizado correctamente los tests de la API.
+Finalizado correctamente la documentación de los endpoints de la API.
 
 # Siguiente paso
 
-Hito 6 - Documentación de los endpoints de la API.
+Hito 7 - Despliegue.
 
 # Futuro
 
