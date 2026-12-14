@@ -15,7 +15,7 @@ class GenreSeeder extends Seeder
         $genres = ['RPG', 'Aventuras', 'Acción', 'Estrategia', 'Simulación', 'Deportes', 'Puzzles'];
 
         foreach ($genres as $genre) {
-            Genre::create([
+            Genre::firstOrCreate([
                 'name' => $genre
             ]);
         }

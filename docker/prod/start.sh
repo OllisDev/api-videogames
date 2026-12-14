@@ -11,6 +11,8 @@ php artisan route:cache
 
 php artisan migrate --force
 
+php artisan db:seed --class=ProductionSeeder --force
+
 chown -R www-data:www-data storage bootstrap/cache
 
 exec apache2-foreground
